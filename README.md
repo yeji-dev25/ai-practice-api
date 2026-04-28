@@ -100,13 +100,13 @@ docker build -t movie-api .
 #### Windows PowerShell
 
 ```bash
-docker run -d -p 8000:8000 -v ${PWD}:/app movie-api
+docker run -d -p 8000:8000 -v ${PWD}:/app --env-file .env movie-api
 ```
 
 #### Mac / Linux
 
 ```bash
-docker run -d -p 8000:8000 -v $(pwd):/app movie-api
+docker run -d -p 8000:8000 -v $(pwd):/app --env-file .env movie-api
 ```
 
 ---
