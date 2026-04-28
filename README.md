@@ -63,6 +63,7 @@ AI-PRACTICE-API/
 * FastAPI
 * Pandas
 * SQLite
+* Docker
 
 ---
 
@@ -81,6 +82,62 @@ pip install -r requirements.txt
 # 서버 실행
 uvicorn main:app --reload
 ```
+
+---
+
+## 🐳 Docker 실행 방법
+
+### 1. Docker 이미지 빌드
+
+```bash
+docker build -t movie-api .
+```
+
+---
+
+### 2. 컨테이너 실행
+
+#### Windows PowerShell
+
+```bash
+docker run -d -p 8000:8000 -v ${PWD}:/app movie-api
+```
+
+#### Mac / Linux
+
+```bash
+docker run -d -p 8000:8000 -v $(pwd):/app movie-api
+```
+
+---
+
+### 3. 실행 확인
+
+```text
+http://127.0.0.1:8000/docs
+```
+
+---
+
+## 💡 Docker에서 DB가 저장되는 방식
+
+Docker는 기본적으로 로컬 환경과 파일 시스템이 분리되어 있기 때문에
+별도의 설정이 없으면 DB 파일(`movies.db`)이 컨테이너 내부에만 저장됩니다.
+
+이를 해결하기 위해 volume 옵션을 사용하여
+**로컬 폴더와 Docker 컨테이너를 연결**합니다.
+
+```bash
+-v ${PWD}:/app
+```
+
+---
+
+### ✔ 효과
+
+* DB 파일이 로컬에도 저장됨
+* 컨테이너 재시작해도 데이터 유지됨
+* 개발 및 테스트 편의성 향상
 
 ---
 
@@ -111,7 +168,8 @@ http://127.0.0.1:8000/docs
 * 사용자 개인화 추천 (User 기반 추천)
 * 감정 분석 기반 자동 입력
 * 웹 UI 추가
-* Docker 기반 배포
+* MLOps 및 배포 자동화
+* Docker 기반 배포 확장
 
 ---
 
